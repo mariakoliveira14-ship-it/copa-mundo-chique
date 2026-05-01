@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo 2026 - Acompanhamento Oficial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="trophy-icon">🏆</span>
+                    <h1>Copa do Mundo 2026</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#grupos" class="nav-link">Grupos</a>
+                    <a href="#seleções" class="nav-link">Seleções</a>
+                    <a href="#partidas" class="nav-link">Partidas</a>
+                    <a href="#classificação" class="nav-link">Classificação</a>
+                </nav>
+                <button class="admin-btn" onclick="toggleAdmin()">Painel Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">TORNEIO INTERNACIONAL</div>
+            <h2 class="hero-title">Copa do Mundo <span class="highlight">2026</span></h2>
+            <p class="hero-subtitle">Acompanhe em tempo real todos os grupos, seleções, jogadores e partidas do maior torneio de futebol do mundo</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollTo('grupos')">Explorar Grupos</button>
+                <button class="btn btn-secondary" onclick="scrollTo('partidas')">Ver Partidas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section class="countdown-section">
+        <div class="container">
+            <h3 class="section-title">Contagem Regressiva</h3>
+            <div class="countdown-grid">
+                <div class="countdown-card">
+                    <div class="countdown-value" id="days">34</div>
+                    <div class="countdown-label">Dias</div>
+                </div>
+                <div class="countdown-card">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-card">
+                    <div class="countdown-value" id="minutes">13</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-card">
+                    <div class="countdown-value" id="seconds">59</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h3 class="section-title">Estatísticas do Torneio</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h4>Seleções Participantes</h4>
+                    <p class="stat-number" id="total-groups">8</p>
+                    <p class="stat-desc">Grupos de competição</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <h4>Partidas Agendadas</h4>
+                    <p class="stat-number" id="total-matches">24</p>
+                    <p class="stat-desc">Jogos programados</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <h4>Atualizações em Tempo Real</h4>
+                    <p class="stat-number">24/7</p>
+                    <p class="stat-desc">Placar ao vivo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grupos Section -->
+    <section id="grupos" class="grupos-section">
+        <div class="container">
+            <h3 class="section-title">Grupos da Copa</h3>
+            <div class="grupos-grid" id="grupos-container">
+                <!-- Preenchido por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seleções Section -->
+    <section id="seleções" class="seleções-section">
+        <div class="container">
+            <h3 class="section-title">Seleções Participantes</h3>
+            <div class="seleções-grid" id="seleções-container">
+                <!-- Preenchido por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Partidas Section -->
+    <section id="partidas" class="partidas-section">
+        <div class="container">
+            <h3 class="section-title">Próximas Partidas</h3>
+            <div class="partidas-grid" id="partidas-container">
+                <!-- Preenchido por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Classificação Section -->
+    <section id="classificação" class="classificacao-section">
+        <div class="container">
+            <h3 class="section-title">Classificação por Grupo</h3>
+            <div class="classificacao-container" id="classificacao-container">
+                <!-- Preenchido por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel">
+        <div class="admin-content">
+            <button class="close-btn" onclick="toggleAdmin()">✕</button>
+            <h2>Painel Administrativo</h2>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('grupos-admin')">Gerenciar Grupos</button>
+                <button class="admin-tab" onclick="switchTab('seleções-admin')">Gerenciar Seleções</button>
+                <button class="admin-tab" onclick="switchTab('partidas-admin')">Gerenciar Partidas</button>
+            </div>
+
+            <!-- Grupos Admin -->
+            <div id="grupos-admin" class="admin-tab-content active">
+                <h3>Adicionar Novo Grupo</h3>
+                <form onsubmit="addGrupo(event)">
+                    <input type="text" id="grupo-name" placeholder="Nome do Grupo (ex: Grupo A)" required>
+                    <button type="submit" class="btn btn-primary">Adicionar Grupo</button>
+                </form>
+                <div id="grupos-list" class="admin-list">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </div>
+
+            <!-- Seleções Admin -->
+            <div id="seleções-admin" class="admin-tab-content">
+                <h3>Adicionar Nova Seleção</h3>
+                <form onsubmit="addSeleção(event)">
+                    <input type="text" id="seleção-name" placeholder="Nome da Seleção" required>
+                    <input type="text" id="seleção-country" placeholder="País" required>
+                    <select id="seleção-grupo" required>
+                        <option value="">Selecione um Grupo</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Adicionar Seleção</button>
+                </form>
+                <div id="seleções-list" class="admin-list">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </div>
+
+            <!-- Partidas Admin -->
+            <div id="partidas-admin" class="admin-tab-content">
+                <h3>Agendar Nova Partida</h3>
+                <form onsubmit="addPartida(event)">
+                    <select id="partida-home" required>
+                        <option value="">Selecione Time da Casa</option>
+                    </select>
+                    <select id="partida-away" required>
+                        <option value="">Selecione Time Visitante</option>
+                    </select>
+                    <input type="datetime-local" id="partida-data" required>
+                    <button type="submit" class="btn btn-primary">Agendar Partida</button>
+                </form>
+                <div id="partidas-list" class="admin-list">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Copa do Mundo - Sistema de Acompanhamento Oficial</p>
+            <p>Desenvolvido com elegância e sofisticação</p>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
